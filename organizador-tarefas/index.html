@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organizador de tarefas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__text">
+          <h1 class="title">Organizador do dia a dia</h1>
+          <p class="subtitle">
+            Defina o dia, o horário e o que você precisa fazer. Tudo fica salvo
+            neste navegador.
+          </p>
+        </div>
+        <div class="header__today" id="todayBadge" aria-live="polite"></div>
+      </header>
+
+      <main class="main">
+        <section class="panel panel--form" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="panel__title">Nova tarefa</h2>
+          <form id="taskForm" class="form" novalidate>
+            <div class="form__row">
+              <label class="field">
+                <span class="field__label">O que fazer</span>
+                <input
+                  type="text"
+                  name="title"
+                  class="field__input"
+                  placeholder="Ex.: Reunião com equipe, academia, estudar…"
+                  required
+                  maxlength="200"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+            <div class="form__grid">
+              <label class="field">
+                <span class="field__label">Dia</span>
+                <input type="date" name="date" class="field__input" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Horário</span>
+                <input type="time" name="time" class="field__input" required />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">Detalhes (opcional)</span>
+              <textarea
+                name="notes"
+                class="field__input field__textarea"
+                rows="2"
+                maxlength="500"
+                placeholder="Observações, link, endereço…"
+              ></textarea>
+            </label>
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary">Adicionar tarefa</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--list" aria-labelledby="list-heading">
+          <div class="list-header">
+            <h2 id="list-heading" class="panel__title">Suas tarefas</h2>
+            <div class="filters">
+              <label class="field field--inline">
+                <span class="field__label sr-only">Filtrar por data</span>
+                <input type="date" id="filterDate" class="field__input field__input--compact" />
+              </label>
+              <button type="button" class="btn btn--ghost" id="clearFilter">
+                Ver todas
+              </button>
+            </div>
+          </div>
+          <p class="hint" id="emptyState" hidden>
+            Nenhuma tarefa ainda. Preencha o formulário ao lado para começar.
+          </p>
+          <ul id="taskList" class="task-list" role="list"></ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Dados salvos apenas neste aparelho (localStorage).</p>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
